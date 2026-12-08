@@ -32,18 +32,156 @@ This project uses the [Rest Countries](https://api.restcountries.com/countries/v
 python main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
-The program fetches up to 100 countries from the REST Countries API and shows each country’s name, region, population, and area. A menu lets you look up a country by name or filter countries by region.
+Describe what happens when the program runs — what prompt(s) appear 
+After fetching and displaying the country records, the program shows a menu:
 ## CLI Interactions
-1.Search for a country — Enter a country name when prompted. The current search works with a full country name, not a partial name.
+1.Search by country name — Enter a full or partial country name to see matching records. For example, searching land may return Finland, Iceland, Ireland, and other matches.
 2.Filter by region — Enter a region, such as Americas, Asia, Europe, Africa, Oceania or Antarctic . Matching is case-insensitive.
 3.Quit — Enter 3 to exit.
 No matches or invalid choices — The program displays a message and returns to the menu.
 
 Describe each interaction your CLI supports. For example:
+Total countries fetched: 100
 
-- **Filter by region** — enter a region name to see all matching records
-Enter a region name, such as Africa Asia or Europe to see matching records.
-Handle empty input or no matches— the program displays a message and returns to the menu.
-- **Look up by name** — enter a name to see details for one specific record
-Enter a full or partial country name to see matching records.
+=== Country Explorer ===
+1. Search for a country
+2. Filter by region
+3. Quit
+Choose an option (1-3): 2
+- **Filter by region** — 
+Enter a region: oceania
+8 result(s) found:
+----------------------------------------
+----------------------------------------
+American Samoa
+  Region:     Oceania
+  Population: 43,268
+  Area:       199 km²
+----------------------------------------
+----------------------------------------
+Australia
+  Region:     Oceania
+  Population: 27,921,150
+  Area:       7,692,024 km²
+----------------------------------------
+----------------------------------------
+Christmas Island
+  Region:     Oceania
+  Population: 1,692
+  Area:       135 km²
+----------------------------------------
+----------------------------------------
+Cocos (Keeling) Islands
+  Region:     Oceania
+  Population: 593
+  Area:       14 km²
+----------------------------------------
+----------------------------------------
+Cook Islands
+  Region:     Oceania
+  Population: 15,040
+  Area:       236 km²
+----------------------------------------
+----------------------------------------
+Fiji
+  Region:     Oceania
+  Population: 902,623
+  Area:       18,272 km²
+----------------------------------------
+----------------------------------------
+French Polynesia
+  Region:     Oceania
+  Population: 278,786
+  Area:       4,167 km²
+----------------------------------------
+----------------------------------------
+Guam
+  Region:     Oceania
+  Population: 153,836
+  Area:       549 km²
+----------------------------------------
+
+- **Look up by name** — 
+Choose an option (1-3): 1       
+Enter a name: land
+
+13 result(s) found:
+----------------------------------------
+----------------------------------------
+Bouvet Island
+  Region:     Antarctic
+  Population: 0
+  Area:       49 km²
+----------------------------------------
+----------------------------------------
+British Virgin Islands
+  Region:     Americas
+  Population: 38,984
+  Area:       151 km²
+----------------------------------------
+----------------------------------------
+Caribbean Netherlands
+  Region:     Americas
+  Population: 31,980
+  Area:       328 km²
+----------------------------------------
+----------------------------------------
+Cayman Islands
+  Region:     Americas
+  Population: 90,577
+  Area:       264 km²
+----------------------------------------
+----------------------------------------
+Christmas Island
+  Region:     Oceania
+  Population: 1,692
+  Area:       135 km²
+----------------------------------------
+----------------------------------------
+Cocos (Keeling) Islands
+  Region:     Oceania
+  Population: 593
+  Area:       14 km²
+----------------------------------------
+----------------------------------------
+Cook Islands
+  Region:     Oceania
+  Population: 15,040
+  Area:       236 km²
+----------------------------------------
+----------------------------------------
+Falkland Islands
+  Region:     Americas
+  Population: 3,662
+  Area:       12,173 km²
+----------------------------------------
+----------------------------------------
+Faroe Islands
+  Region:     Europe
+  Population: 55,466
+  Area:       1,393 km²
+----------------------------------------
+----------------------------------------
+Finland
+  Region:     Europe
+  Population: 5,664,010
+  Area:       338,424 km²
+----------------------------------------
+----------------------------------------
+French Southern and Antarctic Lands
+  Region:     Antarctic
+  Population: 400
+  Area:       7,747 km²
+----------------------------------------
+----------------------------------------
+Greenland
+  Region:     Americas
+  Population: 56,945
+  Area:       2,166,086 km²
+----------------------------------------
+----------------------------------------
+Heard Island and McDonald Islands
+  Region:     Antarctic
+  Population: 0
+  Area:       412 km²
+----------------------------------------

@@ -14,8 +14,7 @@ API_KEY = os.environ.get("api_key")
 # Fetch data from the REST Countries API
 #Program catches API request errors, including connection and HTTP errors, and reports invalid JSON responses
 def fetch_data():
-    LIMIT =100
-    OFFSET =0
+    
     """Fetch data from the API. Returns the raw JSON response, or an empty list on failure."""
     params={"fields": RESPONSE_FIELDS,"limit": LIMIT,"offset": OFFSET}
     headers ={"Authorization": f"Bearer {API_KEY}"}
