@@ -1,5 +1,6 @@
 # Country  Explorer CLI
-
+"""This script fetches country data from the REST Countries API, 
+processes it, and allows the user to explore it interactively."""
 import requests
 import os
 
@@ -23,10 +24,10 @@ def fetch_data():
        
         response = requests.get(API_URL, headers=headers, params=params)
         response.raise_for_status()
-        data = response.json()["data"]["objects"]
+        data = response.json()
         if not data:
             print("No data found.")
-            return []   
+            return []
     except requests.exceptions.RequestException as e:
         print(f"Error: could not fetch data. {e}")
         return []
@@ -36,7 +37,7 @@ def fetch_data():
     return data
 def process_data(data):
     """Extract and transform the fields you need. Returns a list of dictionaries."""
-    records = data
+    records = data['data']['objects']
     result = []
     for record in records:
         capitals = record.get("capitals") or []
@@ -47,8 +48,6 @@ def process_data(data):
             "region": record.get("region", "Unknown"),
             "area": record.get("area", {}).get("kilometers", 0),
         })
-    if len(records) < LIMIT:
-        return []
     return result
     
   
@@ -57,14 +56,14 @@ def display_results(results):
     if not results:
         print("No results found.")
         return
-
-    print(f"\n{len(results)} result(s) fetched: ")
+    print(f"\n{len(results)} result(s) found:")
     print("-" * 40)
     for r in results:
+        print("-" * 40)
         print(r["name"])
-        print(f"  Region:     {r.get('region', 'Unknown')}")
-        print(f"  Population: {r.get('population', 0):,}")
-        print(f"  Area:       {r.get('area', 0):,} km²")
+        print(f"  Region:     {r['region']}")
+        print(f"  Population: {r['population']:,}")
+        print(f"  Area:       {r['area']:,} km²")
         print("-" * 40)
 
 
@@ -72,16 +71,42 @@ def display_results(results):
 def main():
     data = fetch_data()
     if not data:
-        return 
+        return
     records = process_data(data)
     display_results(records)
 
-    if not records:
-        print("No data returned.")
-        return
-
-    print(f"Fetched {len(records)} records.")
-    print(records[0]) # Print the first record for inspection
+    choice = ""
+    while choice != "3":
+        print(f"\nTotal countries fetched: {len(records)}")
+        print("\n=== Country Explorer ===")
+        print("1. Search for a country")
+        print("2. Filter by region")
+        print("3. Quit")
+        choice = input("Choose an option (1-3): ").strip()
+                
+        if choice =="1":
+            query = input("Enter a name: ").strip().casefold()
+            if not query:
+                print("Please enter a name.")
+                continue
+                    
+            results = [r for r in records if query in r.get("name", "").casefold()]
+            display_results(results)
+            
+        elif choice == "2":
+            query = input("Enter a region: ").strip().casefold()
+            if not query:
+                print("Please enter a region.")
+                continue
+            results = [r for r in records if r.get("region", "").casefold()==query]
+            display_results(results)
+        
+        elif choice == "3":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+            continue    
 
 if __name__ == "__main__":
     main()
