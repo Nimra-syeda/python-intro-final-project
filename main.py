@@ -7,7 +7,7 @@ LIMIT =100
 OFFSET =0
 API_KEY = os.environ.get("api_key")
 
-# 
+
 
 def fetch_data():
     """Fetch data from the API. Returns the raw JSON response, or an empty list on failure."""
@@ -27,7 +27,19 @@ def fetch_data():
 
 def process_data(data):
     """Extract and transform the fields you need. Returns a list of dictionaries."""
-    pass
+    records = data['data']['objects']
+    result = []
+    for record in records:
+        capitals = record.get("capitals") or []
+        result.append({
+            "name": record.get("names", {}).get("common", "Unknown"),
+            "capital": capitals[0].get("name", "N/A") if capitals else "N/A",
+            "population": record.get("population", 0),
+            "region": record.get("region", "Unknown"),
+            "area": record.get("area", {}).get("kilometers", 0),
+        })
+    return result
+  
 
 
 def display_results(results):
