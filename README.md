@@ -1,6 +1,6 @@
-# [Project Title]
+# [Country Explorer]
 
-A brief one- or two-sentence description of what this program does.
+Country Explorer fetches countries data from the REST Countries API and processes each country’s name,region, population, and area. .
 
 ## API
 
