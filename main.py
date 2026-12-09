@@ -72,15 +72,7 @@ def display_results(results):
         print(f"  Area:       {r['area']:,} km²")
         print("-" * 40)
 
-
-
-def main():
-    data = fetch_data()
-    if not data:
-        return
-    records = process_data(data)
-    display_results(records)
-
+def run_cli(records):
     choice = ""
     while choice != "3":
         print(f"\nTotal countries fetched: {len(records)}")
@@ -113,6 +105,12 @@ def main():
         else:
             print("Invalid choice. Please try again.")
             continue    
-
+def main():
+    data = fetch_data()
+    if not data:
+        return
+    records = process_data(data)
+    run_cli(records)
+    display_results(records)
 if __name__ == "__main__":
     main()
