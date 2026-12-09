@@ -50,10 +50,14 @@ def process_data(data):
                 "area": record.get("area", {}).get("kilometers", 0),
             })
         return result
+    #The response is missing expected keys or has an unexpected structure.
     except (KeyError, TypeError) as e:
         print(f"Error processing data: {e}")
         return []
-
+    except AttributeError as e:
+        #A nested response value does not support the expected attribute access.
+        print(f"Error processing data: {e}")
+        return []
 def display_results(results):
     """Print results to the terminal in a readable format."""
     if not results:
