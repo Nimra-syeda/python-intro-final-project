@@ -111,6 +111,6 @@ def main():
         return
     records = process_data(data)
     run_cli(records)
-    display_results(records)
+    
 if __name__ == "__main__":
     main()
