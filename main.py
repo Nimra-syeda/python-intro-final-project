@@ -5,7 +5,7 @@ import requests
 import os
 
 API_URL = "https://api.restcountries.com/countries/v5"  
-RESPONSE_FIELDS = "names.common,capitals,region,population,area"
+RESPONSE_FIELDS = "names.common,region,population,area"
 LIMIT =100
 OFFSET =0
 API_KEY = os.environ.get("api_key")
@@ -41,10 +41,9 @@ def process_data(data):
         records = data.get('data',{}).get('objects',[]) 
         result = []
         for record in records:
-            capitals = record.get("capitals") or []
+           
             result.append({
                 "name": record.get("names", {}).get("common", "Unknown"),
-                "capital": capitals[0].get("name", "N/A") if capitals else "N/A",
                 "population": record.get("population", 0),
                 "region": record.get("region", "Unknown"),
                 "area": record.get("area", {}).get("kilometers", 0),
