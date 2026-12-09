@@ -36,20 +36,24 @@ def fetch_data():
     return data
 def process_data(data):
     """Extract and transform the fields you need. Returns a list of dictionaries."""
-    records = data['data']['objects']
-    result = []
-    for record in records:
-        capitals = record.get("capitals") or []
-        result.append({
-            "name": record.get("names", {}).get("common", "Unknown"),
-            "capital": capitals[0].get("name", "N/A") if capitals else "N/A",
-            "population": record.get("population", 0),
-            "region": record.get("region", "Unknown"),
-            "area": record.get("area", {}).get("kilometers", 0),
-        })
-    return result
-    
-  
+    try:
+            
+        records = data.get('data',{}).get('objects',[]) 
+        result = []
+        for record in records:
+            capitals = record.get("capitals") or []
+            result.append({
+                "name": record.get("names", {}).get("common", "Unknown"),
+                "capital": capitals[0].get("name", "N/A") if capitals else "N/A",
+                "population": record.get("population", 0),
+                "region": record.get("region", "Unknown"),
+                "area": record.get("area", {}).get("kilometers", 0),
+            })
+        return result
+    except (KeyError, TypeError) as e:
+        print(f"Error processing data: {e}")
+        return []
+
 def display_results(results):
     """Print results to the terminal in a readable format."""
     if not results:

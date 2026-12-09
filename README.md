@@ -35,6 +35,14 @@ python main.py
 Describe what happens when the program runs — what prompt(s) appear 
 After fetching and displaying the country records, the program shows a menu:
 ## CLI Interactions
+Total countries fetched: 100
+
+=== Country Explorer ===
+1. Search for a country
+2. Filter by region
+3. Quit
+Choose an option (1-3): 
+
 1.Search by country name — Enter a full or partial country name to see matching records. For example, searching land may return Finland, Iceland, Ireland, and other matches.
 2.Filter by region — Enter a region, such as Americas, Asia, Europe, Africa, Oceania or Antarctic . Matching is case-insensitive.
 3.Quit — Enter 3 to exit.
