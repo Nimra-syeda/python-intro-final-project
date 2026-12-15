@@ -1,6 +1,7 @@
 # Country  Explorer CLI
+"""OPtion B- Data cleaning and CSV export"""
 """This script fetches country data from the REST Countries API, 
-processes it, and allows the user to explore it interactively."""
+processes it,export the processed data to csv file and allows the user to explore it interactively."""
 import requests
 import os
 import csv
