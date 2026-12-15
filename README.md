@@ -1,6 +1,6 @@
 # [Country Explorer]
 
-Country Explorer fetches countries data from the REST Countries API and processes each country’s name,region, population, and area.Users can search for a country by name or filter countries by region.
+Country Explorer fetches countries data from the REST Countries API and processes each country’s name,region, population, and area.Users can search for a country by name or filter countries by region.After each search or region filter, the displayed results are saved to 'countries.csv' in the project folder, replacing the previous export.
 
 ## API
 
@@ -194,3 +194,11 @@ Heard Island and McDonald Islands
   Population: 0
   Area:       412 km²
 ----------------------------------------
+## Data Cleaning Decisions
+The exported csv includes 'name','population','region' and 'area'.
+I used type coercion to convert population values to integers and area values to decimal numbers. If conversion failed, I used zero as the default. I also normalized user input with .strip() and .casefold() so extra spaces and capital letters did not affect searches.
+
+- Name :use 'name.common',if there is missing 'name' key return as empty dictionary';use 'unknown' if the 'common' key is missing.
+- Population : Convert the value to integer; replace with  0 if conversion fails.
+- Region: Use the API value; use unknown if the field is missing.
+- Area : Convert area.kilometers to a float ; replace with 0 if conversion fails. 
