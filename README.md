@@ -47,6 +47,7 @@ Choose an option (1-3):
 2.Filter by region — Enter a region, such as Americas, Asia, Europe, Africa, Oceania or Antarctic . Matching is case-insensitive.
 3.Quit — Enter 3 to exit.
 No matches or invalid choices — The program displays a message and returns to the menu.
+CSV export — After each search or region filter, the displayed results are saved to `countries.csv` in the project folder, replacing the previous export.
 
 Describe each interaction your CLI supports. For example:
 Total countries fetched: 100

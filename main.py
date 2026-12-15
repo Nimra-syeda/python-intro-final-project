@@ -3,12 +3,15 @@
 processes it, and allows the user to explore it interactively."""
 import requests
 import os
+import csv
 
 API_URL = "https://api.restcountries.com/countries/v5"  
 RESPONSE_FIELDS = "names.common,region,population,area"
 LIMIT =100
 OFFSET =0
 API_KEY = os.environ.get("api_key")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+filename = os.path.join(BASE_DIR, "countries.csv")
 
 
 # Fetch data from the REST Countries API
@@ -46,8 +49,10 @@ def process_data(data):
                 "name": record.get("names", {}).get("common", "Unknown"),
                 "population": record.get("population", 0),
                 "region": record.get("region", "Unknown"),
-                "area": record.get("area", {}).get("kilometers", 0),
+                "area": record.get("area", {}).get("kilometers", 0)
             })
+            
+                
         return result
     #The response is missing expected keys or has an unexpected structure.
     except (KeyError, TypeError) as e:
@@ -86,31 +91,49 @@ def run_cli(records):
             query = input("Enter a name: ").strip().casefold()
             if not query:
                 print("Please enter a name.")
+                
                 continue
                     
             results = [r for r in records if query in r.get("name", "").casefold()]
             display_results(results)
+            export_to_csv(results, filename)
             
         elif choice == "2":
             query = input("Enter a region: ").strip().casefold()
             if not query:
                 print("Please enter a region.")
+                
                 continue
             results = [r for r in records if r.get("region", "").casefold()==query]
             display_results(results)
+            export_to_csv(results, filename)
         
         elif choice == "3":
             print("Goodbye!")
             break
         else:
             print("Invalid choice. Please try again.")
-            continue    
+            
+            continue
+            
+def export_to_csv(results, filename):
+    try:
+        with open(filename,'w',newline='') as f:    
+            fieldnames = ["name", "population", "region", "area"]
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(results)
+            print(f"Results exported to {filename}")
+    except Exception as e:
+        print(f"Error exporting to CSV: {e}")
+    except (OSError, csv.Error) as e:
+        print(f"Error writing to file: {e}")
 def main():
     data = fetch_data()
     if not data:
         return
     records = process_data(data)
-    run_cli(records)
+    run_cli(records)   
     
 if __name__ == "__main__":
     main()
