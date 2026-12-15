@@ -51,8 +51,6 @@ def process_data(data):
                 "region": record.get("region", "Unknown"),
                 "area": record.get("area", {}).get("kilometers", 0)
             })
-            
-                
         return result
     #The response is missing expected keys or has an unexpected structure.
     except (KeyError, TypeError) as e:
@@ -68,6 +66,7 @@ def display_results(results):
         print("No results found.")
         return
     print(f"\n{len(results)} result(s) found:")
+    
     print("-" * 40)
     for r in results:
         print("-" * 40)
@@ -76,7 +75,8 @@ def display_results(results):
         print(f"  Population: {r['population']:,}")
         print(f"  Area:       {r['area']:,} km²")
         print("-" * 40)
-
+    
+        
 def run_cli(records):
     choice = ""
     while choice != "3":
@@ -102,7 +102,6 @@ def run_cli(records):
             query = input("Enter a region: ").strip().casefold()
             if not query:
                 print("Please enter a region.")
-                
                 continue
             results = [r for r in records if r.get("region", "").casefold()==query]
             display_results(results)
@@ -117,17 +116,18 @@ def run_cli(records):
             continue
             
 def export_to_csv(results, filename):
+    fieldnames = ["name", "population", "region", "area"]
     try:
         with open(filename,'w',newline='') as f:    
-            fieldnames = ["name", "population", "region", "area"]
             writer = csv.DictWriter(f, fieldnames=fieldnames)
             writer.writeheader()
             writer.writerows(results)
-            print(f"Results exported to {filename}")
+        print(f"{len(results)} results exported to csv: {filename}")
+    
     except Exception as e:
         print(f"Error exporting to CSV: {e}")
-    except (OSError, csv.Error) as e:
-        print(f"Error writing to file: {e}")
+    except(OSError,csv.Error) as e:
+        print(f"Error writing to file:{e}")
 def main():
     data = fetch_data()
     if not data:
