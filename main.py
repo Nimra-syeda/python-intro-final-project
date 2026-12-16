@@ -1,7 +1,8 @@
-# Country  Explorer CLI
-"""OPtion B- Data cleaning and CSV export"""
-"""This script fetches country data from the REST Countries API, 
-processes it,export the processed data to csv file and allows the user to explore it interactively."""
+""" Country  Explorer CLI"""
+"""Option B- Data cleaning and CSV export"""
+"""This script fetch country data from the REST Countries API, convert numeric values,
+filter invalid records, and export the cleaned data to countries.csv and 
+let users search for countries by name or filter them by region."""
 import requests
 import os
 import csv
@@ -22,7 +23,7 @@ def fetch_data():
 
     if not API_KEY:
         print("Missing API key.")
-        return []
+        
 
     headers = {"Authorization": f"Bearer {API_KEY}"}
     all_countries = []
@@ -67,25 +68,27 @@ def process_data(data):
         records = data.get('data',{}).get('objects',[]) 
         result = []
         for record in records:
-            try:
-                population =int(record.get("population", 0))
-            except(TypeError,ValueError,AttributeError) :
-                population = 0
-            try:
-               area = float(record.get("area", {}).get("kilometers", 0))
-            except (ValueError, TypeError):
-                area = 0.0
-            if population <= 0:
+            
+            name = record.get("names", {}).get("common")
+            if not isinstance(name,str):
                 continue
+            name =name.strip()
+            try:
+                population =int(record.get("population"))
+                area = float(record.get("area", {}).get("kilometers"))
+            except(TypeError,ValueError,AttributeError) as e :
+                print(f"Skipping records:{e}")
+                continue
+            region = record.get("region","Unknown")
+        
             result.append({
-                "name": record.get("names", {}).get("common", "Unknown"),
+                "name": name,
                 "population": population,
-                "region":record.get("region", "Unknown"),
+                "region":region,
                 "area": area
             })
-        
+            
         return result
-           
     #The response is missing expected keys or has an unexpected structure.
     except (KeyError, TypeError) as e:
         print(f"Error processing data: {e}")
@@ -125,7 +128,6 @@ def run_cli(records):
             query = input("Enter a name: ").strip().casefold()
             if not query:
                 print("Please enter a name.")
-                
                 continue
                     
             results = [r for r in records if query in r.get("name", "").casefold()]
@@ -139,40 +141,40 @@ def run_cli(records):
                 continue
             results = [r for r in records if r.get("region", "").casefold()==query]
             display_results(results)
-           
-        
         elif choice == "3":
             print("Goodbye!")
             break
         else:
-            print("Invalid choice. Please try again.")
-            
+            print("Invalid choice. Please try again.")   
             continue
-def is_valid(record):
-    """Return True if the record has the minimum required fields."""
-    if not isinstance(record, dict):
-        return False
-    name = record.get("name")
-    population = record.get("population")
-    return (
-        isinstance(name, str)
-        and bool(name.strip())
-        and isinstance(population, (int, float))
-        and not isinstance(population, bool)
-        and population > 0
-        and record.get("area") is not None
-    )
+def clean_data(records):
+    """Filter processed records with missing or zero-valued field."""
+    cleaned = []
+    for record in records:
+        if not record.get("name"):
+            continue
+        if record.get("population") == 0:
+            continue
+        if not record.get("region"):
+            continue
+        if not record.get("area"):
+            continue
 
+        cleaned.append({
+            "name": record.get("name", "Unknown"),
+            "population": record.get("population",0),
+            "region": record.get("region","Unknown"),
+            "area": record.get("area",0) })
+    return cleaned
 
-def export_to_csv(records, filename):
+def export_to_csv(cleaned, filename):
     fieldnames = ["name", "population", "region", "area"]
     try:
         with open(filename,'w',newline='') as f:    
             writer = csv.DictWriter(f, fieldnames=fieldnames)
             writer.writeheader()
-            writer.writerows(records)
-        print(f"{len(records)} results exported to csv: {filename}")
-    
+            writer.writerows(cleaned)
+        print(f"{len(cleaned)} results exported to csv: {filename}")
     
     except(OSError,csv.Error) as e:
         print(f"Error writing to file:{e}")
@@ -181,12 +183,10 @@ def main():
     if not data:
         return
     records = process_data(data)
-    valid_data = [record for record in records if is_valid(record)]
-    
-    export_to_csv(valid_data,filename)
-    run_cli(valid_data) 
-    
-    
+    cleaned =clean_data(records)
+    export_to_csv(cleaned,filename)
+    run_cli(cleaned) 
+
     
 if __name__ == "__main__":
     main()
