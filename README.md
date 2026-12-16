@@ -245,8 +245,8 @@ France
 ## Data Cleaning Decisions
 The exported CSV includes name, population, region, and area.
 - Name: Remove surrounding spaces. Skip non-text or blank names because a name is needed to identify and search for a country.
-- Population: Convert to an integer. Skip records if conversion fails or the population is zero or negative because this project focuses on populated places.
-- Region: Use "Unknown" when the key is missing. Skip records where the value is empty or None.
+- Population: Convert to an integer. Skip records if conversion fails or the population is zero.
+- Region: If no region . Skip records where the value is empty or None.
 - Area: Convert to a float to preserve decimals. Skip records if conversion fails or the area is zero.
 I export the cleaned records to countries.csv so they can be opened in a spreadsheet or used for further analysis.
 
