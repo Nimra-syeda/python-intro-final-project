@@ -5,7 +5,8 @@ Country Explorer fetches country data from the REST Countries API. It processes 
 ## API
 
 This project uses the [Rest Countries](https://api.restcountries.com/countries/v5) API.
-I store the API key in an environment variable so it is not written in my code
+This project uses the REST Countries API to fetch country names, regions, populations, and areas. I store the API key in an environment variable named 'api_key' so it is not written in my code.
+
 
 ## Installation
 
@@ -36,7 +37,7 @@ python main.py
 Describe what happens when the program runs — what prompt(s) appear 
 After fetching and processing the data it export the country records to csv file and then the program shows a menu:
 ## CLI Interactions
-Total countries fetched: 254
+Total countries fetched: 252
 
 === Country Explorer ===
 1. Search for a country
