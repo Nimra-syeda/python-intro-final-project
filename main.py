@@ -162,10 +162,10 @@ def clean_data(records):
             continue
 
         cleaned.append({
-            "name": record.get("name", "Unknown"),
-            "population": record.get("population",0),
-            "region": record.get("region","Unknown"),
-            "area": record.get("area",0) })
+            "name": record.get("name"),
+            "population": record.get("population"),
+            "region": record.get("region"),
+            "area": record.get("area") })
     return cleaned
 
 def export_to_csv(cleaned, filename):
