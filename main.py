@@ -80,7 +80,7 @@ def process_data(data):
             except(TypeError,ValueError,AttributeError) as e :
                 print(f"Skipping records:{e}")
                 continue
-            region = record.get("region","Unknown")
+            region = record.get("region")
         
             result.append({
                 "name": name,
