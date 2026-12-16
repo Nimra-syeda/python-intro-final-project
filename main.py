@@ -23,6 +23,7 @@ def fetch_data():
 
     if not API_KEY:
         print("Missing API key.")
+        return []
         
 
     headers = {"Authorization": f"Bearer {API_KEY}"}
