@@ -1,4 +1,5 @@
 # [Country Explorer]
+# Option B- Data cleaning and CSV export
 
 Country Explorer fetches country data from the REST Countries API. It processes each country’s name, region, population, and area, then exports the processed data to a CSV file. Users can search for countries by name or filter them by region.
 ## API
