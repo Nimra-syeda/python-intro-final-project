@@ -1,7 +1,6 @@
 # [Country Explorer]
 
-Country Explorer fetches countries data from the REST Countries API and processes each country’s name,region, population, and area.Users can search for a country by name or filter countries by region.After each search or region filter, the displayed results are saved to 'countries.csv' in the project folder, replacing the previous export.
-
+Country Explorer fetches country data from the REST Countries API. It processes each country’s name, region, population, and area, then exports the processed data to a CSV file. Users can search for countries by name or filter them by region.
 ## API
 
 This project uses the [Rest Countries](https://api.restcountries.com/countries/v5) API.
@@ -33,9 +32,9 @@ python main.py
 ```
 
 Describe what happens when the program runs — what prompt(s) appear 
-After fetching and displaying the country records, the program shows a menu:
+After fetching and processing the data it export the country records to csv file and then the program shows a menu:
 ## CLI Interactions
-Total countries fetched: 100
+Total countries fetched: 254
 
 === Country Explorer ===
 1. Search for a country
@@ -50,7 +49,8 @@ No matches or invalid choices — The program displays a message and returns to 
 CSV export — After each search or region filter, the displayed results are saved to 'countries.csv' in the project folder, replacing the previous export.
 
 Describe each interaction your CLI supports. For example:
-Total countries fetched: 100
+254 results exported to csv:{file_directory}
+Total countries fetched: 254
 
 === Country Explorer ===
 1. Search for a country
@@ -198,7 +198,7 @@ Heard Island and McDonald Islands
 The exported csv includes 'name','population','region' and 'area'.
 I used type coercion to convert population values to integers and area values to decimal numbers. If conversion failed, I used zero as the default. I also normalized user input with .strip() and .casefold() so extra spaces and capital letters did not affect searches.
 
-- Name :use 'name.common',if there is missing 'name' key return as empty dictionary';use 'unknown' if the 'common' key is missing.
-- Population : Convert the value to integer; replace with  0 if conversion fails.
-- Region: Use the API value; use unknown if the field is missing.
-- Area : Convert area.kilometers to a float ; replace with 0 if conversion fails. 
+Name :use 'name.common',if there is missing 'name' key return as empty dictionary';use 'unknown' if the 'common' key is missing.
+Population : Convert the value to integer; replace with  0 if conversion fails.
+Region: Use the API value; use unknown if the field is missing.
+Area : Convert area.kilometers to a float ; replace with 0 if conversion fails. 

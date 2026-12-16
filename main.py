@@ -75,6 +75,8 @@ def process_data(data):
                area = float(record.get("area", {}).get("kilometers", 0))
             except (ValueError, TypeError):
                 area = 0.0
+            if population <= 0:
+                continue
             result.append({
                 "name": record.get("names", {}).get("common", "Unknown"),
                 "population": population,
@@ -146,7 +148,22 @@ def run_cli(records):
             print("Invalid choice. Please try again.")
             
             continue
-            
+def is_valid(record):
+    """Return True if the record has the minimum required fields."""
+    if not isinstance(record, dict):
+        return False
+    name = record.get("name")
+    population = record.get("population")
+    return (
+        isinstance(name, str)
+        and bool(name.strip())
+        and isinstance(population, (int, float))
+        and not isinstance(population, bool)
+        and population > 0
+        and record.get("area") is not None
+    )
+
+
 def export_to_csv(records, filename):
     fieldnames = ["name", "population", "region", "area"]
     try:
@@ -164,8 +181,10 @@ def main():
     if not data:
         return
     records = process_data(data)
-    export_to_csv(records,filename)
-    run_cli(records) 
+    valid_data = [record for record in records if is_valid(record)]
+    
+    export_to_csv(valid_data,filename)
+    run_cli(valid_data) 
     
     
     
